@@ -111,6 +111,7 @@ The build can also be started manually from the Actions tab (`workflow_dispatch`
 - **Chain failed** — power-cycle the PS5 completely and launch the app again.
 - **Jailbreak succeeds but payloads not loaded** — check the console has internet access for the raw.githubusercontent.com handoff, and that `ps5_autoloader/autoload.txt` is in the USB root or `/data`. With no file, Payload Manager should open instead.
 - **Stuck on result page** — verify you are not using `?noautoload=1`/`?nopld=1` and that the delay is sufficient (`?autoloaddelay=5000`).
+- **Shortcut fails right after a fresh, successful install, with a network/connect error (e.g. "couldn't connect to server" to `127.0.0.1:18183`)** — the homescreen shortcut deep-links straight to `/app/index.html`; that page needs to carry its own `manifest="/cache.appcache"` attribute so a cold launch (not a link click from an already-cached page) is served from the offline cache. If a build is still missing this, the shortcut always hits the network instead, and nothing answers there once the installer's server has stopped. On top of that, if it still fails after the fix, boot into **Safe Mode → option 6, Clear Cache**, reboot normally, then try the shortcut again — stale system-level cache state has fixed this for multiple people even with the manifest fix in place.
 
 ## Support my work
 
